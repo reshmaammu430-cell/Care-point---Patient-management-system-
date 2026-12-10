@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <main class="login-layout">
+
+        <section class="login-welcome">
+            <span class="login-brand">✚ CarePoint</span>
+
+            <div class="login-welcome-text">
+                <span class="badge">YOUR HEALTH, OUR PRIORITY</span>
+                <h1>Care that connects.<br>Health that matters.</h1>
+                <p>
+                    A simple, organized way to manage patients,
+                    appointments and medical records.
+                </p>
+            </div>
+
+            <img
+                class="login-image"
+                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80"
+                alt="Healthcare professionals"
+            >
+
+            <small>CarePoint Patient Management System</small>
+        </section>
+
+        <section class="login-form-panel">
+            <div class="login-form-content">
+                <div class="login-icon">✚</div>
+
+                <h2>Welcome back</h2>
+                <p class="login-subtitle">
+                    Sign in to continue to your dashboard.
+                </p>
+
+                <form id="loginForm">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit">Sign In →</button>
+                </form>
+
+                <p class="login-error" id="loginError" role="alert"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+            const error = document.getElementById("loginError");
+
+            if (username === "admin" && password === "1234") {
+                window.location.href = "index.html";
+            } else {
+                error.textContent = "Invalid username or password. Please try again.";
+            }
+        });
+    </script>
+
+</body>
+</html>

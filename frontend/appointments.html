@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint | Appointments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="logo">✚ CarePoint</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="appointments.html" class="active">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <div>
+            <h1>Appointments</h1>
+            <p>Schedule and manage patient appointments.</p>
+        </div>
+
+        <button class="primary-btn" onclick="openAppointmentForm()">
+            + Add Appointment
+        </button>
+    </div>
+
+    <section class="patients-card">
+
+        <div class="card-title">
+            <h2>Upcoming Appointments</h2>
+            <span id="appointmentTotal">0 Appointments</span>
+        </div>
+
+        <div id="appointmentList" class="patient-list">
+            <!-- Appointments appear here -->
+        </div>
+
+    </section>
+
+</main>
+
+<!-- APPOINTMENT FORM -->
+
+<div id="appointmentModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Schedule Appointment</h2>
+                <p>Enter appointment details.</p>
+            </div>
+
+            <button class="close-btn"
+                    onclick="closeAppointmentForm()">×</button>
+        </div>
+
+        <form id="appointmentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label>Patient</label>
+
+                    <select id="appointmentPatient" required>
+                        <option value="">Select Patient</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Reason</label>
+                    <input
+                        type="text"
+                        id="appointmentReason"
+                        placeholder="Example: General check-up"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="closeAppointmentForm()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Appointment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

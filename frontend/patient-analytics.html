@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint | Patient Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">✚ CarePoint</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="patient-analytics.html" class="active">Patient Analytics</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <div>
+            <h1>Patient Analytics</h1>
+            <p>Explore patient data using Data Structures and Algorithms.</p>
+        </div>
+    </div>
+
+    <!-- GRAPH -->
+
+    <section class="patients-card">
+        <div class="card-title">
+            <div>
+                <h2>Patient Graph</h2>
+                <p>Patient relationships represented as a graph.</p>
+            </div>
+        </div>
+
+        <div class="analytics-buttons">
+            <button type="button" class="primary-btn"
+                    onclick="showGraph()">Show Graph</button>
+            <button type="button" class="secondary-btn"
+                    onclick="runBFS()">Run BFS</button>
+            <button type="button" class="secondary-btn"
+                    onclick="runDFS()">Run DFS</button>
+        </div>
+
+        <div id="graphArea" class="analytics-result">
+            Click Show Graph to display the patient graph.
+        </div>
+        <div id="graphResult" class="analytics-result"></div>
+    </section>
+
+    <!-- BINARY SEARCH TREE -->
+
+    <section class="patients-card">
+        <div class="card-title">
+            <div>
+                <h2>Binary Search Tree</h2>
+                <p>BST created using patient information.</p>
+            </div>
+        </div>
+
+        <div class="analytics-buttons">
+            <button type="button" class="primary-btn"
+                    onclick="buildPatientBST()">Build BST</button>
+            <button type="button" class="secondary-btn"
+                    onclick="bstInorder()">Inorder</button>
+            <button type="button" class="secondary-btn"
+                    onclick="bstPreorder()">Preorder</button>
+            <button type="button" class="secondary-btn"
+                    onclick="bstPostorder()">Postorder</button>
+        </div>
+
+        <div id="bstArea" class="analytics-result">
+            Click Build BST to create the tree.
+        </div>
+        <div id="bstResult" class="analytics-result"></div>
+    </section>
+
+    <!-- SEARCHING AND SORTING -->
+
+    <section class="patients-card">
+        <div class="card-title">
+            <div>
+                <h2>Searching &amp; Sorting</h2>
+                <p>Algorithms applied to the patient list.</p>
+            </div>
+        </div>
+
+        <div class="analytics-search">
+            <input type="text" id="analyticsSearch"
+                   placeholder="Enter patient name...">
+
+            <button type="button" class="primary-btn"
+                    onclick="linearPatientSearch()">Linear Search</button>
+
+            <button type="button" class="secondary-btn"
+                    onclick="binaryPatientSearch()">Binary Search</button>
+        </div>
+
+        <div class="analytics-buttons">
+            <button type="button" class="secondary-btn"
+                    onclick="sortPatientsInsertion()">Insertion Sort</button>
+            <button type="button" class="secondary-btn"
+                    onclick="sortPatientsMerge()">Merge Sort</button>
+        </div>
+
+        <div id="searchSortResult" class="analytics-result"></div>
+    </section>
+
+    <!-- ALGORITHM EFFICIENCY -->
+
+    <section class="patients-card">
+        <div class="card-title">
+            <div>
+                <h2>Algorithm Efficiency Comparison</h2>
+                <p>Time complexity of searching and sorting algorithms.</p>
+            </div>
+        </div>
+
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Best Case</th>
+                        <th>Average Case</th>
+                        <th>Worst Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Linear Search</td>
+                        <td>O(1)</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                    </tr>
+                    <tr>
+                        <td>Binary Search</td>
+                        <td>O(1)</td>
+                        <td>O(log n)</td>
+                        <td>O(log n)</td>
+                    </tr>
+                    <tr>
+                        <td>Insertion Sort</td>
+                        <td>O(n)</td>
+                        <td>O(n²)</td>
+                        <td>O(n²)</td>
+                    </tr>
+                    <tr>
+                        <td>Merge Sort</td>
+                        <td>O(n log n)</td>
+                        <td>O(n log n)</td>
+                        <td>O(n log n)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- GREEDY ALGORITHM -->
+
+    <section class="patients-card">
+        <div class="card-title">
+            <div>
+                <h2>Appointment Slot Optimization</h2>
+                <p>Select non-overlapping appointment slots efficiently.</p>
+            </div>
+        </div>
+
+        <button type="button" class="primary-btn"
+                onclick="runGreedyAppointments()">
+            Optimize Appointment Slots
+        </button>
+
+        <div id="greedyResult" class="analytics-result">
+            Click Optimize Appointment Slots to view the results.
+        </div>
+    </section>
+
+    <!-- DYNAMIC PROGRAMMING -->
+
+    <section class="patients-card">
+        <div class="card-title">
+            <div>
+                <h2>Medical Supply Selection</h2>
+                <p>Select supplies for maximum value within a capacity limit.</p>
+            </div>
+        </div>
+
+        <div class="analytics-search">
+            <label for="knapsackCapacity">Capacity limit:</label>
+
+            <input type="number" id="knapsackCapacity"
+                   value="7" min="0" max="30">
+
+            <button type="button" class="primary-btn"
+                    onclick="runKnapsackDemo()">
+                Select Supplies
+            </button>
+        </div>
+
+        <div id="knapsackResult" class="analytics-result">
+            Choose a capacity and select supplies.
+        </div>
+    </section>
+
+    <!-- BACKTRACKING -->
+
+    <section class="patients-card">
+        <div class="card-title">
+            <div>
+                <h2>N-Queens Solver</h2>
+                <p>Find a chessboard arrangement where no queens attack each other.</p>
+            </div>
+        </div>
+
+        <div class="analytics-search">
+            <label for="nQueensSize">Board size:</label>
+
+            <input type="number" id="nQueensSize"
+                   value="4" min="4" max="8">
+
+            <button type="button" class="primary-btn"
+                    onclick="runNQueensDemo()">
+                Find Solution
+            </button>
+        </div>
+
+        <div id="nQueensResult" class="analytics-result">
+            Choose a board size and find a solution.
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
